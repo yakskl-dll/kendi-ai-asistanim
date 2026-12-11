@@ -1,1 +1,68 @@
 
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kendi AI Asistanım</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial}
+header{padding:22px 30px;background:#151e33;border-bottom:1px solid #293754;font-size:21px;font-weight:bold}
+main{max-width:1000px;margin:50px auto;padding:20px}
+h1{font-size:34px}
+p{color:#aab6ce}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:30px 0}
+.card{background:#151e33;border:1px solid #293754;border-radius:14px;padding:25px}
+.card h2{font-size:19px}
+button{background:#647cf4;color:white;border:0;border-radius:9px;padding:13px 20px;cursor:pointer}
+input{background:#0e1527;color:white;border:1px solid #354361;border-radius:9px;padding:14px;flex:1;min-width:0}
+.chat{background:#0e1527;padding:15px;border-radius:12px;min-height:180px;margin-bottom:15px}
+.message{background:#26345a;padding:12px;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
+.input{display:flex;gap:10px}
+</style>
+</head>
+<body>
+<header>✳ KENDİ AI ASİSTANIM</header>
+<main>
+<h1>Hoş geldin! 👋</h1>
+<p>Kişisel yapay zekâ yönetim merkezine hoş geldin.</p>
+
+<div class="grid">
+<div class="card"><h2>🤖 AI Asistan</h2><p>Sohbet merkezimiz</p></div>
+<div class="card"><h2>📱 Instagram</h2><p>Hesap bağlantısı bekleniyor</p></div>
+<div class="card"><h2>📘 Facebook</h2><p>Hesap bağlantısı bekleniyor</p></div>
+<div class="card"><h2>✅ Onay Merkezi</h2><p>İşlemler senin onayını bekleyecek</p></div>
+</div>
+
+<div class="card">
+<h2>🤖 Asistanınla sohbet et</h2>
+<div class="chat" id="chat">
+<div class="message">Merhaba! Ben senin kişisel asistanınım. Birlikte geliştireceğiz. 👋</div>
+</div>
+<div class="input">
+<input id="msg" placeholder="Mesajını yaz..." onkeydown="if(event.key==='Enter')send()">
+<button onclick="send()">Gönder</button>
+</div>
+<p>Not: Gerçek yapay zekâ bağlantısı sonraki aşamada eklenecek.</p>
+</div>
+</main>
+<script>
+function send(){
+let input=document.getElementById('msg');
+if(!input.value.trim())return;
+let chat=document.getElementById('chat');
+let user=document.createElement('div');
+user.className='message';
+user.textContent=input.value;
+chat.appendChild(user);
+let reply=document.createElement('div');
+reply.className='message';
+reply.textContent='Mesajını aldım! Gerçek AI bağlantısını bir sonraki aşamada kuracağız.';
+chat.appendChild(reply);
+input.value='';
+}
+</script>
+</body>
+</html>
+
